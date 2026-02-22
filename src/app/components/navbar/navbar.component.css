@@ -1,0 +1,241 @@
+.navbar-custom {
+  background-color: #1a1a1a;
+  border-bottom: 3px solid #9B2C2C;
+  padding: 0;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+.navbar-container {
+  max-width: 1600px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 30px;
+}
+
+/* Logo Izquierda */
+.navbar-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.navbar-logo:hover {
+  transform: scale(1.05);
+}
+
+.logo-icon svg {
+  width: 50px;
+  height: 50px;
+}
+
+.logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo-title {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 1.8rem;
+  color: #ffffff;
+  letter-spacing: 3px;
+}
+
+.logo-subtitle {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 1rem;
+  color: #9B2C2C;
+  letter-spacing: 2px;
+}
+
+/* Menú Central */
+.navbar-menu {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  flex: 1;
+  justify-content: center;
+}
+
+.menu-item {
+  position: relative;
+  cursor: pointer;
+  padding: 10px 5px;
+  transition: all 0.3s;
+}
+
+.menu-item span {
+  font-family: 'Arial', sans-serif;
+  font-size: 1.1rem;
+  color: #7db88d;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  white-space: nowrap;
+}
+
+.menu-item:hover span {
+  color: #a4d4b4;
+}
+
+.menu-item::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background-color: #7db88d;
+  transition: width 0.3s;
+}
+
+.menu-item:hover::after {
+  width: 100%;
+}
+
+/* Dropdown */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background-color: #2d2d2d;
+  min-width: 220px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  border: 2px solid #9B2C2C;
+  border-radius: 6px;
+  margin-top: 8px;
+  z-index: 1001;
+}
+
+.dropdown-content.show {
+  display: block;
+}
+
+.dropdown-content a {
+  color: #7db88d;
+  padding: 14px 20px;
+  text-decoration: none;
+  display: block;
+  transition: all 0.3s;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.dropdown-content a:hover {
+  background-color: #3d3d3d;
+  color: #a4d4b4;
+  padding-left: 26px;
+}
+
+/* Perfil Derecha */
+.navbar-profile {
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.navbar-profile:hover {
+  transform: scale(1.1);
+}
+
+.profile-img {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  border: 3px solid #7db88d;
+  object-fit: cover;
+  transition: all 0.3s;
+}
+
+.navbar-profile:hover .profile-img {
+  border-color: #a4d4b4;
+  box-shadow: 0 0 20px rgba(125, 184, 141, 0.6);
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .navbar-menu {
+    gap: 25px;
+  }
+
+  .menu-item span {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 991px) {
+  .navbar-menu {
+    gap: 18px;
+  }
+
+  .menu-item span {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar-container {
+    flex-wrap: wrap;
+    padding: 10px 15px;
+  }
+
+  .navbar-logo {
+    flex: 0 0 auto;
+  }
+
+  .navbar-menu {
+    flex: 1 1 100%;
+    order: 3;
+    justify-content: flex-start;
+    gap: 15px;
+    margin-top: 12px;
+    overflow-x: auto;
+    padding-bottom: 8px;
+  }
+
+  .navbar-menu::-webkit-scrollbar {
+    height: 5px;
+  }
+
+  .navbar-menu::-webkit-scrollbar-thumb {
+    background: #9B2C2C;
+    border-radius: 3px;
+  }
+
+  .menu-item span {
+    font-size: 0.85rem;
+  }
+
+  .navbar-profile {
+    order: 2;
+  }
+
+  .profile-img {
+    width: 45px;
+    height: 45px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-text {
+    display: none;
+  }
+
+  .menu-item span {
+    font-size: 0.8rem;
+  }
+
+  .dropdown-content {
+    min-width: 160px;
+  }
+}

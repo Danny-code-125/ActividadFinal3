@@ -1,0 +1,196 @@
+<app-navbar></app-navbar>
+
+<div class="home-container">
+  <!-- Hero Section -->
+  <<video autoplay muted loop playsinline class="hero-video">
+      <source src="assets/images/10_Menu_desplegado/Ae_Vid_Actividad.mp4" type="video/mp4">
+      
+    </video>
+
+  <!-- 6 Cards de Cazadores -->
+  <section class="content-grid">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Cazador 01 -->
+        <div class="col-md-4">
+          <div class="category-card">
+            <div class="card-header-custom">
+              <img src="assets/images/7. P. Cazadores/icono_espada_cazadores.png" alt="Espada" class="sword-icon">
+              <h3>CAZADOR 01</h3>
+            </div>
+            <div class="card-body-custom">
+              <img 
+                src="assets/images/7. P. Cazadores/btn_cazador_1_sin_etiqueta.png" 
+                alt="Cazador 1"
+                class="card-full-image"
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Cazador 02 -->
+        <div class="col-md-4">
+          <div class="category-card">
+            <div class="card-header-custom">
+              <img src="assets/images/7. P. Cazadores/icono_espada_cazadores.png" alt="Espada" class="sword-icon">
+              <h3>CAZADOR 02</h3>
+            </div>
+            <div class="card-body-custom">
+              <img 
+                src="assets/images/7. P. Cazadores/btn_cazador_2_sin_etiqueta.png" 
+                alt="Cazador 2"
+                class="card-full-image"
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Cazador 03 -->
+        <div class="col-md-4">
+          <div class="category-card">
+            <div class="card-header-custom">
+              <img src="assets/images/7. P. Cazadores/icono_espada_cazadores.png" alt="Espada" class="sword-icon">
+              <h3>CAZADOR 03</h3>
+            </div>
+            <div class="card-body-custom">
+              <img 
+                src="assets/images/7. P. Cazadores/btn_cazador_3_sin_etiqueta.png" 
+                alt="Cazador 3"
+                class="card-full-image"
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Cazador 04 -->
+        <div class="col-md-4">
+          <div class="category-card">
+            <div class="card-header-custom">
+              <img src="assets/images/7. P. Cazadores/icono_espada_cazadores.png" alt="Espada" class="sword-icon">
+              <h3>CAZADOR 04</h3>
+            </div>
+            <div class="card-body-custom">
+              <img 
+                src="assets/images/7. P. Cazadores/btn_cazador_4_sin_etiqueta.png" 
+                alt="Cazador 4"
+                class="card-full-image"
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Cazador 05 -->
+        <div class="col-md-4">
+          <div class="category-card">
+            <div class="card-header-custom">
+              <img src="assets/images/7. P. Cazadores/icono_espada_cazadores.png" alt="Espada" class="sword-icon">
+              <h3>CAZADOR 05</h3>
+            </div>
+            <div class="card-body-custom">
+              <img 
+                src="assets/images/7. P. Cazadores/btn_cazador_5_sin_etiqueta.png" 
+                alt="Cazador 5"
+                class="card-full-image"
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Cazador 06 -->
+        <div class="col-md-4">
+          <div class="category-card">
+            <div class="card-header-custom">
+              <img src="assets/images/7. P. Cazadores/icono_espada_cazadores.png" alt="Espada" class="sword-icon">
+              <h3>CAZADOR 06</h3>
+            </div>
+            <div class="card-body-custom">
+              <img 
+                src="assets/images/7. P. Cazadores/btn_cazador_6_sin_etiqueta.png" 
+                alt="Cazador 6"
+                class="card-full-image"
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Novedades -->
+  <section class="news-section">
+    <div class="news-header">
+      <h2>NOVEDADES</h2>
+    </div>
+    
+    <div class="news-content">
+      <div class="news-left-column">
+        <!-- Buscador -->
+        <div class="search-container">
+          <input 
+            type="text" 
+            class="search-input" 
+            placeholder="Buscar novedades"
+            [(ngModel)]="searchText"
+            (input)="filtrarNovedades()"
+          >
+          <button class="search-btn">
+            <img src="assets/images/3. Novedades/icono_lupa.png" alt="Buscar" class="search-icon">
+          </button>
+        </div>
+
+        <!-- Lista de novedades -->
+        <div class="news-list">
+          <div class="news-item" *ngFor="let item of novedadesFiltradas">
+            <div class="news-marker"></div>
+            <div class="news-text">
+              <p>{{ item.texto }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+     <!-- Personaje Tanjiro -->
+      <div class="character-column">
+        <img 
+          src="assets/images/3. P. Home/img_personaje_home.png" 
+          alt="Tanjiro"
+          class="character-img"
+        >
+      </div>
+    </div>
+  </section>
+
+
+
+  <!-- Slider - 3 imágenes estáticas con flechas decorativas -->
+  <section class="slider-section">
+    <div class="slider-wrapper">
+      <!-- Flecha izquierda (decorativa) -->
+      <div class="arrow-decoration">
+        <img src="assets/images/2. Secciones_Repetitivas/3. Slider/flecha_slider_izq.png" alt="Anterior">
+      </div>
+
+      <!-- Contenedor de las 3 tarjetas -->
+      <div class="slider-container">
+        <div class="slider-card">
+          <img src="assets/images/2. Secciones_Repetitivas/3. Slider/1_img_slider_cazadores.png" alt="Cazadores">
+        </div>
+        <div class="slider-card">
+          <img src="assets/images/2. Secciones_Repetitivas/3. Slider/2_img_slider_perfil.png" alt="Perfil">
+        </div>
+        <div class="slider-card">
+          <img src="assets/images/2. Secciones_Repetitivas/3. Slider/3_img_slider_minijuegos.png" alt="Minijuegos">
+        </div>
+      </div>
+
+      <!-- Flecha derecha (decorativa) -->
+      <div class="arrow-decoration">
+        <img src="assets/images/2. Secciones_Repetitivas/3. Slider/flecha_slider_der.png" alt="Siguiente">
+      </div>
+    </div>
+  </section>
+</div>
+  <!-- Footer -->
+  <footer class="footer">
+    <p>©CMMD-App</p>
+  </footer>

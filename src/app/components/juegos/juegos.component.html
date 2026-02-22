@@ -1,0 +1,158 @@
+<app-navbar></app-navbar>
+
+<div class="home-container">
+  <!-- Hero Section -->
+   <video autoplay muted loop playsinline class="hero-video">
+      <source src="assets/images/10_Menu_desplegado/Ae_Vid_Actividad.mp4" type="video/mp4">
+      
+    </video>
+
+
+  <!-- 3 Cards de Juegos -->
+  <section class="content-grid">
+    <div class="container">
+      <div class="row g-4">
+        <!-- Juego 01 -->
+        <div class="col-md-4">
+          <div class="category-card" (click)="jugarJuego(1)">
+            <div class="card-header-custom">
+              <img src="assets/images/2. Secciones_Repetitivas/3. Slider/icono_control_slider.png" alt="icono" class="game-icon">
+              <h3>JUEGO 01</h3>
+            </div>
+            <div class="card-body-custom">
+              <img 
+                src="assets/images/4. P. Juegos/btn_juego_1_sin_etiqueta.png" 
+                alt="Juego 1"
+                class="card-full-image"
+              >
+            </div>
+            <div class="card-footer-custom">
+              <h4>Desafío de Velocidad</h4>
+              <button class="play-btn">JUGAR</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Juego 02 -->
+        <div class="col-md-4">
+          <div class="category-card" (click)="jugarJuego(2)">
+            <div class="card-header-custom">
+              <img src="assets/images/2. Secciones_Repetitivas/3. Slider/icono_control_slider.png" alt="icono" class="game-icon">
+              <h3>JUEGO 02</h3>
+            </div>
+            <div class="card-body-custom">
+              <img 
+                src="assets/images/4. P. Juegos/btn_juego_2_sin_etiqueta.png" 
+                alt="Juego 2"
+                class="card-full-image"
+              >
+            </div>
+            <div class="card-footer-custom">
+              <h4>Batalla contra Demonios</h4>
+              <button class="play-btn">JUGAR</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Juego 03 -->
+        <div class="col-md-4">
+          <div class="category-card" (click)="jugarJuego(3)">
+            <div class="card-header-custom">
+              <img src="assets/images/2. Secciones_Repetitivas/3. Slider/icono_control_slider.png" alt="icono" class="game-icon">
+              <h3>JUEGO 03</h3>
+            </div>
+            <div class="card-body-custom">
+              <img 
+                src="assets/images/4. P. Juegos/btn_juego_3_sin_etiqueta.png" 
+                alt="Juego 3"
+                class="card-full-image"
+              >
+            </div>
+            <div class="card-footer-custom">
+              <h4>Entrenamiento de Respiración</h4>
+              <button class="play-btn">JUGAR</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sección Novedades -->
+  <section class="news-section">
+    <div class="news-header">
+      <h2>NOVEDADES</h2>
+    </div>
+    
+    <div class="news-content">
+      <div class="news-left-column">
+        <!-- Buscador -->
+        <div class="search-container">
+          <input 
+            type="text" 
+            class="search-input" 
+            placeholder="Buscar novedades"
+            [(ngModel)]="searchText"
+            (input)="filtrarNovedades()"
+          >
+          <button class="search-btn">
+            <img src="assets/images/3. Novedades/icono_lupa.png" alt="Buscar" class="search-icon">
+          </button>
+        </div>
+
+        <!-- Lista de novedades -->
+        <div class="news-list">
+          <div class="news-item" *ngFor="let item of novedadesFiltradas">
+            <div class="news-marker"></div>
+            <div class="news-text">
+              <p>{{ item.texto }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Personaje Tanjiro -->
+      <div class="character-column">
+        <img 
+          src="assets/images/4. P. Juegos/img_personaje_juegos_trivias.png" 
+          alt="Tanjiro"
+          class="character-img"
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  
+
+  <!-- Slider - 3 imágenes estáticas con flechas decorativas -->
+  <section class="slider-section">
+    <div class="slider-wrapper">
+      <!-- Flecha izquierda (decorativa) -->
+      <div class="arrow-decoration">
+        <img src="assets/images/2. Secciones_Repetitivas/3. Slider/flecha_slider_izq.png" alt="Anterior">
+      </div>
+
+      <!-- Contenedor de las 3 tarjetas -->
+      <div class="slider-container">
+        <div class="slider-card">
+          <img src="assets/images/2. Secciones_Repetitivas/3. Slider/1_img_slider_cazadores.png" alt="Cazadores">
+        </div>
+        <div class="slider-card">
+          <img src="assets/images/2. Secciones_Repetitivas/3. Slider/2_img_slider_perfil.png" alt="Perfil">
+        </div>
+        <div class="slider-card">
+          <img src="assets/images/2. Secciones_Repetitivas/3. Slider/3_img_slider_minijuegos.png" alt="Minijuegos">
+        </div>
+      </div>
+
+      <!-- Flecha derecha (decorativa) -->
+      <div class="arrow-decoration">
+        <img src="assets/images/2. Secciones_Repetitivas/3. Slider/flecha_slider_der.png" alt="Siguiente">
+      </div>
+    </div>
+  </section>
+</div>
+<footer class="footer">
+    <p>©CMMD-App</p>
+  </footer>

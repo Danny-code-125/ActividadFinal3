@@ -1,0 +1,232 @@
+.register-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  background-color: #9B2C2C;
+  border: none;
+  border-radius: 0;
+  color: white;
+  font-size: 2rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  z-index: 10;
+}
+
+.close-btn:hover {
+  background-color: #c53030;
+  transform: rotate(90deg);
+}
+
+.register-content {
+  max-width: 500px;
+  width: 100%;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.logo-section {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.logo-icon {
+  margin-bottom: 20px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.logo-title {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 3rem;
+  letter-spacing: 6px;
+  color: #ffffff;
+  margin: 10px 0;
+}
+
+.logo-subtitle {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 1.5rem;
+  letter-spacing: 4px;
+  color: #9B2C2C;
+  margin: 0;
+}
+
+.register-form {
+  background-color: #2d2d2d;
+  padding: 0;
+  border: 2px solid #3d3d3d;
+}
+
+.form-group {
+  margin-bottom: 0;
+}
+
+.form-label {
+  display: block;
+  background-color: #9B2C2C;
+  color: white;
+  padding: 15px 20px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+  border-bottom: 2px solid #1a1a1a;
+}
+
+.form-control {
+  width: 100%;
+  padding: 20px;
+  background-color: #3d3d3d;
+  border: none;
+  border-bottom: 2px solid #1a1a1a;
+  color: white;
+  font-size: 1rem;
+  outline: none;
+  transition: all 0.3s;
+}
+
+.form-control:focus {
+  background-color: #4d4d4d;
+  box-shadow: inset 0 0 10px rgba(155, 44, 44, 0.3);
+}
+
+.form-control::placeholder {
+  color: #a0a0a0;
+}
+
+.invalid-feedback {
+  display: block;
+  padding: 10px 20px;
+  background-color: #4d2020;
+  color: #ff6b6b;
+  font-size: 0.9rem;
+}
+
+.file-upload-container {
+  padding: 20px;
+  background-color: #3d3d3d;
+  border-bottom: 2px solid #1a1a1a;
+}
+
+.file-input {
+  display: none;
+}
+
+.file-upload-label {
+  display: block;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.file-upload-label:hover {
+  transform: scale(1.02);
+}
+
+.upload-placeholder {
+  text-align: center;
+  padding: 40px;
+  background-color: #2d2d2d;
+  border: 2px dashed #9B2C2C;
+  color: #a0a0a0;
+  transition: all 0.3s;
+}
+
+.file-upload-label:hover .upload-placeholder {
+  border-color: #c53030;
+  background-color: #3d3d3d;
+}
+
+.upload-placeholder svg {
+  color: #9B2C2C;
+  margin-bottom: 10px;
+}
+
+.upload-placeholder p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.preview-container {
+  text-align: center;
+}
+
+.image-preview {
+  max-width: 200px;
+  max-height: 200px;
+  border: 3px solid #9B2C2C;
+  object-fit: cover;
+}
+
+.btn-submit {
+  width: 100%;
+  padding: 20px;
+  background-color: #9B2C2C;
+  border: none;
+  color: white;
+  font-family: 'Bebas Neue', cursive;
+  font-size: 1.5rem;
+  letter-spacing: 3px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.btn-submit:hover:not(:disabled) {
+  background-color: #c53030;
+  box-shadow: 0 5px 20px rgba(155, 44, 44, 0.5);
+  transform: translateY(-2px);
+}
+
+.btn-submit:disabled {
+  background-color: #4d4d4d;
+  color: #a0a0a0;
+  cursor: not-allowed;
+}
+
+@media (max-width: 768px) {
+  .logo-title {
+    font-size: 2.5rem;
+  }
+  
+  .logo-subtitle {
+    font-size: 1.2rem;
+  }
+  
+  .form-label {
+    font-size: 1rem;
+    padding: 12px 15px;
+  }
+  
+  .form-control {
+    padding: 15px;
+  }
+}

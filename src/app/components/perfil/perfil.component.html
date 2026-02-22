@@ -1,0 +1,126 @@
+<app-navbar></app-navbar>
+
+<div class="perfil-container">
+  <section class="hero-section">
+    <div class="hero-overlay">
+      <h1 class="hero-title">PERFIL</h1>
+    </div>
+  </section>
+
+  <div class="perfil-content">
+    <!-- User Info Card -->
+    <div class="user-card">
+      <div class="user-avatar-large">
+        <img *ngIf="userPhoto; else defaultAvatar" [src]="userPhoto" alt="User Photo">
+        <ng-template #defaultAvatar>
+          <svg width="100" height="100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="8" r="5"></circle>
+            <path d="M3 21c0-4 4-7 9-7s9 3 9 7"></path>
+          </svg>
+        </ng-template>
+      </div>
+      <h2 class="user-name">{{ userName }}</h2>
+    </div>
+
+    <!-- Faction Selection -->
+    <div class="section-card">
+      <h3 class="section-title">
+        <span class="title-text">FACCIÓN:</span>
+      </h3>
+      <div class="faction-options">
+        <button 
+          class="faction-btn"
+          [class.active]="selectedFaction === 'cazadores'"
+          (click)="selectFaction('cazadores')"
+        >
+          <span class="radio-icon" [class.checked]="selectedFaction === 'cazadores'"></span>
+          Cazadores
+        </button>
+        <button 
+          class="faction-btn"
+          [class.active]="selectedFaction === 'demonios'"
+          (click)="selectFaction('demonios')"
+        >
+          <span class="radio-icon" [class.checked]="selectedFaction === 'demonios'"></span>
+          Demonios
+        </button>
+      </div>
+    </div>
+
+    <!-- Theme Personalization -->
+    <div class="section-card">
+      <h3 class="section-title">
+        <span class="title-text">PERSONALIZA TU FONDO:</span>
+      </h3>
+      <div class="theme-options">
+        <button 
+          class="theme-btn"
+          [class.active]="theme === 'claro'"
+          (click)="selectTheme('claro')"
+        >
+          <span class="radio-icon" [class.checked]="theme === 'claro'"></span>
+          Claro
+        </button>
+        <button 
+          class="theme-btn"
+          [class.active]="theme === 'oscuro'"
+          (click)="selectTheme('oscuro')"
+        >
+          <span class="radio-icon" [class.checked]="theme === 'oscuro'"></span>
+          Oscuro
+        </button>
+      </div>
+    </div>
+
+    <!-- Insignias -->
+    <div class="stats-card">
+      <div class="stats-header">
+        INSIGNIAS OBTENIDAS
+      </div>
+      <div class="stats-value">
+        +{{ insignias }}
+      </div>
+    </div>
+
+    <!-- Marcos -->
+    <div class="stats-card">
+      <div class="stats-header">
+        MARCOS OBTENIDOS
+      </div>
+      <div class="stats-value">
+        +{{ marcos }}
+      </div>
+    </div>
+  </div>
+
+  <!-- Character Display -->
+  <div class="character-section">
+    <div class="character-display-large">
+      <svg width="400" height="500" viewBox="0 0 300 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Cabeza -->
+        <circle cx="150" cy="80" r="35" fill="#FFE4C4"/>
+        <!-- Cabello -->
+        <ellipse cx="150" cy="60" rx="40" ry="30" fill="#2d2d2d"/>
+        <!-- Ojos -->
+        <circle cx="140" cy="80" r="4" fill="#4FD1C5"/>
+        <circle cx="160" cy="80" r="4" fill="#4FD1C5"/>
+        <!-- Boca -->
+        <line x1="145" y1="95" x2="155" y2="95" stroke="#1a1a1a" stroke-width="2"/>
+        <!-- Cuerpo -->
+        <rect x="125" y="115" width="50" height="80" fill="#4FD1C5" opacity="0.9"/>
+        <!-- Brazos -->
+        <rect x="100" y="125" width="20" height="60" fill="#FFE4C4"/>
+        <rect x="180" y="125" width="20" height="60" fill="#FFE4C4"/>
+        <!-- Piernas -->
+        <rect x="135" y="195" width="12" height="70" fill="#2d2d2d"/>
+        <rect x="153" y="195" width="12" height="70" fill="#2d2d2d"/>
+        <!-- Detalles de uniforme -->
+        <rect x="140" y="125" width="20" height="5" fill="#FFD700"/>
+      </svg>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>©CMMD-App</p>
+  </footer>
+</div>

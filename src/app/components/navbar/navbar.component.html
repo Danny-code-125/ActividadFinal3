@@ -1,0 +1,64 @@
+<nav class="navbar-custom">
+  <div class="navbar-container">
+    <!-- Logo Izquierda -->
+    <div class="navbar-logo" routerLink="/home">
+      <div class="logo-icon">
+        <svg width="50" height="50" viewBox="0 0 120 120" fill="none">
+          <circle cx="60" cy="60" r="55" stroke="#ffffff" stroke-width="3" fill="none"/>
+          <circle cx="60" cy="45" r="18" fill="#ffffff"/>
+          <line x1="52" y1="42" x2="56" y2="46" stroke="#1a1a1a" stroke-width="2"/>
+          <line x1="56" y1="42" x2="52" y2="46" stroke="#1a1a1a" stroke-width="2"/>
+          <line x1="64" y1="42" x2="68" y2="46" stroke="#1a1a1a" stroke-width="2"/>
+          <line x1="68" y1="42" x2="64" y2="46" stroke="#1a1a1a" stroke-width="2"/>
+          <line x1="35" y1="30" x2="40" y2="50" stroke="#ffffff" stroke-width="3"/>
+          <line x1="85" y1="30" x2="80" y2="50" stroke="#ffffff" stroke-width="3"/>
+          <path d="M60 63 L50 85 L60 80 L70 85 Z" fill="#ffffff"/>
+        </svg>
+      </div>
+      <div class="logo-text">
+        <span class="logo-title">SLAYER</span>
+        <span class="logo-subtitle">CODEX</span>
+      </div>
+    </div>
+
+    <!-- Menú Central -->
+    <div class="navbar-menu">
+      <div class="menu-item" routerLink="/perfil" (click)="closeAllDropdowns()">
+        <span>▼ Perfil</span>
+      </div>
+      
+      <div class="menu-item" routerLink="/novedades" (click)="closeAllDropdowns()">
+        <span>▼ Novedades</span>
+      </div>
+      
+      <div class="menu-item dropdown" (click)="toggleDropdown('personajes')">
+        <span>▼ Personajes</span>
+        <div class="dropdown-content" [class.show]="openDropdown === 'personajes'">
+          <a routerLink="/cazadores" (click)="closeAllDropdowns()">Cazadores</a>
+          <a routerLink="/demonios" (click)="closeAllDropdowns()">Demonios</a>
+        </div>
+      </div>
+      
+      <div class="menu-item dropdown" (click)="toggleDropdown('juegos')">
+        <span>▼ Juegos / Tests y Trivias</span>
+        <div class="dropdown-content" [class.show]="openDropdown === 'juegos'">
+          <a routerLink="/juegos" (click)="closeAllDropdowns()">Minijuegos</a>
+          <a routerLink="/tests-trivias" (click)="closeAllDropdowns()">Tests y Trivias</a>
+        </div>
+      </div>
+      
+      <div class="menu-item" routerLink="/acerca-de" (click)="closeAllDropdowns()">
+        <span>▼ Acerca de</span>
+      </div>
+    </div>
+
+    <!-- Perfil Derecha -->
+    <div class="navbar-profile" routerLink="/perfil" (click)="closeAllDropdowns()">
+      <img 
+        src="assets/images/8. P. Perfil/img_perfil.png" 
+        alt="Perfil" 
+        class="profile-img"
+      >
+    </div>
+  </div>
+</nav>

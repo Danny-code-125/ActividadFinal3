@@ -1,0 +1,85 @@
+<div class="register-container">
+  <button class="close-btn" routerLink="/home">
+    <span>×</span>
+  </button>
+
+  <div class="register-content">
+    <!-- Logo -->
+    <div class="logo-section">
+      <img 
+        src="assets/images/10_%20Menu_desplegado/logo_bottom_menu_desplegado.png" 
+        alt="Slayer Codex" 
+        class="logo-image"
+      >
+    </div>
+
+    <!-- Formulario -->
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+      <!-- Nombre y apellido -->
+      <div class="form-group">
+        <label class="form-label">Nombre y apellido:</label>
+        <input 
+          type="text" 
+          class="form-control"
+          formControlName="nombre"
+          placeholder="Ingresa tu nombre completo"
+        >
+        <div class="invalid-feedback" *ngIf="registerForm.get('nombre')?.invalid && registerForm.get('nombre')?.touched">
+          Por favor ingresa tu nombre (mínimo 3 caracteres)
+        </div>
+      </div>
+
+      <!-- Correo electrónico -->
+      <div class="form-group">
+        <label class="form-label">Correo electrónico:</label>
+        <input 
+          type="email" 
+          class="form-control"
+          formControlName="email"
+          placeholder="tu@email.com"
+        >
+        <div class="invalid-feedback" *ngIf="registerForm.get('email')?.invalid && registerForm.get('email')?.touched">
+          Por favor ingresa un email válido
+        </div>
+      </div>
+
+      <!-- Subir foto -->
+      <div class="form-group">
+        <label class="form-label">Sube tu foto:</label>
+        <div class="file-upload-container">
+          <input 
+            type="file" 
+            id="fileUpload" 
+            (change)="onFileSelected($event)"
+            accept="image/*"
+            class="file-input"
+          >
+          <label for="fileUpload" class="file-upload-label">
+            <div class="preview-container" *ngIf="previewUrl; else noPreview">
+              <img [src]="previewUrl" alt="Preview" class="image-preview">
+            </div>
+            <ng-template #noPreview>
+              <div class="upload-placeholder">
+                <svg width="50" height="50" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                  <polyline points="17 8 12 3 7 8"></polyline>
+                  <line x1="12" y1="3" x2="12" y2="15"></line>
+                </svg>
+                <p>Click para subir foto</p>
+              </div>
+            </ng-template>
+          </label>
+        </div>
+      </div>
+
+      <!-- Botón de submit -->
+      <button 
+        type="submit" 
+        class="btn btn-submit"
+        [disabled]="registerForm.invalid"
+      >
+        COMENZAR
+      </button>
+    </form>
+  </div>
+</div>

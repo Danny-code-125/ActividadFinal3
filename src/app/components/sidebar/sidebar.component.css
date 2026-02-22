@@ -1,0 +1,201 @@
+.sidebar-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 1998;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.3s;
+}
+
+.sidebar-overlay.active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  right: -100%;
+  width: 80%;
+  max-width: 400px;
+  height: 100%;
+  background-color: #1a1a1a;
+  z-index: 1999;
+  transition: right 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  overflow-y: auto;
+  box-shadow: -5px 0 20px rgba(0, 0, 0, 0.5);
+}
+
+.sidebar.active {
+  right: 0;
+}
+
+.sidebar-header {
+  padding: 20px;
+  border-bottom: 2px solid #9B2C2C;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.close-btn {
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 0;
+}
+
+.bar {
+  width: 30px;
+  height: 3px;
+  background-color: #9B2C2C;
+  transition: all 0.3s;
+}
+
+.close-btn:hover .bar {
+  background-color: #c53030;
+}
+
+.sidebar-content {
+  padding: 20px 0;
+}
+
+.menu-section {
+  border-bottom: 1px solid #2d2d2d;
+  margin-bottom: 10px;
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 20px;
+  cursor: pointer;
+  background-color: #2d2d2d;
+  transition: all 0.3s;
+}
+
+.section-header:hover {
+  background-color: #3d3d3d;
+}
+
+.section-icon,
+.section-icon-alt {
+  color: #9B2C2C;
+  font-size: 0.8rem;
+}
+
+.section-icon-alt {
+  color: #c53030;
+}
+
+.section-header h3 {
+  margin: 0;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #4FD1C5;
+  letter-spacing: 1px;
+}
+
+.section-links {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.section-links li {
+  border-bottom: 1px solid #2d2d2d;
+}
+
+.section-links li:last-child {
+  border-bottom: none;
+}
+
+.section-links a {
+  display: block;
+  padding: 12px 20px 12px 50px;
+  color: #a0a0a0;
+  text-decoration: none;
+  transition: all 0.3s;
+  font-size: 0.95rem;
+}
+
+.section-links a:hover {
+  background-color: #2d2d2d;
+  color: white;
+  padding-left: 60px;
+}
+
+.about-section {
+  padding: 30px 20px;
+  text-align: center;
+  border-bottom: none;
+}
+
+.about-section h3 {
+  color: #4FD1C5;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 1rem;
+  margin-bottom: 30px;
+  font-weight: 700;
+}
+
+.logo-container svg {
+  margin-bottom: 15px;
+  filter: drop-shadow(0 0 10px rgba(155, 44, 44, 0.5));
+}
+
+.logo-text {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 2.5rem;
+  letter-spacing: 4px;
+  color: #ffffff;
+  margin: 10px 0;
+}
+
+.logo-subtitle {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 1.2rem;
+  letter-spacing: 3px;
+  color: #9B2C2C;
+  margin: 0;
+}
+
+/* Scrollbar para el sidebar */
+.sidebar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+  background: #9B2C2C;
+  border-radius: 4px;
+}
+
+@media (max-width: 576px) {
+  .sidebar {
+    width: 90%;
+  }
+  
+  .section-header h3 {
+    font-size: 1rem;
+  }
+  
+  .logo-text {
+    font-size: 2rem;
+  }
+}

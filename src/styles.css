@@ -1,0 +1,168 @@
+/* Variables globales del tema Slayer Codex */
+:root {
+  --primary-red: #9B2C2C;
+  --primary-dark: #1a1a1a;
+  --secondary-dark: #2d2d2d;
+  --tertiary-dark: #3d3d3d;
+  --accent-red: #c53030;
+  --light-gray: #a0a0a0;
+  --background-overlay: rgba(0, 0, 0, 0.7);
+  --transition-speed: 0.3s;
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background-color: var(--primary-dark);
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Bebas Neue', cursive;
+  letter-spacing: 2px;
+}
+
+/* Scrollbar personalizado */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--primary-dark);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary-red);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-red);
+}
+
+/* Animaciones globales */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+
+/* Utilidades */
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.5s ease-out;
+}
+
+.slide-in-right {
+  animation: slideInRight 0.5s ease-out;
+}
+
+.btn-primary-custom {
+  background-color: var(--primary-red);
+  border: none;
+  color: white;
+  padding: 12px 30px;
+  font-family: 'Bebas Neue', cursive;
+  letter-spacing: 1.5px;
+  font-size: 1.2rem;
+  transition: all var(--transition-speed);
+  border-radius: 0;
+}
+
+.btn-primary-custom:hover {
+  background-color: var(--accent-red);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(197, 48, 48, 0.4);
+}
+
+.card-custom {
+  background-color: var(--secondary-dark);
+  border: 2px solid var(--tertiary-dark);
+  border-radius: 0;
+  overflow: hidden;
+  transition: all var(--transition-speed);
+}
+
+.card-custom:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(155, 44, 44, 0.3);
+  border-color: var(--primary-red);
+}
+
+/* Textos con estilo anime */
+.anime-title {
+  font-family: 'Bebas Neue', cursive;
+  font-size: 3rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, #ffffff 0%, var(--accent-red) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Backgrounds con textura */
+.bg-pattern {
+  background-image: 
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(155, 44, 44, 0.03) 10px,
+      rgba(155, 44, 44, 0.03) 20px
+    );
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .anime-title {
+    font-size: 2rem;
+  }
+}
+

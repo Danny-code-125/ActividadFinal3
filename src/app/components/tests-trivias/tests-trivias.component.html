@@ -1,0 +1,33 @@
+<app-navbar></app-navbar>
+
+<div class="tests-container">
+  <<video autoplay muted loop playsinline class="hero-video">
+      <source src="assets/images/10_Menu_desplegado/Ae_Vid_Actividad.mp4" type="video/mp4">
+      
+    </video>
+
+  <div class="tests-list">
+    <div class="container">
+      <div class="test-item" *ngFor="let test of tests; let i = index">
+        <<div class="test-number">{{ formatNumber(i + 1) }}</div>
+
+
+ 
+        <div class="test-content">
+          <div class="test-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 11 12 14 22 4"></polyline>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>
+            TEST - TRIVIAS
+          </div>
+          <h3>{{ test.title }}</h3>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>©CMMD-App</p>
+  </footer>
+</div>
